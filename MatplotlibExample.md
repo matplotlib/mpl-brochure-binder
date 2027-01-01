@@ -55,7 +55,7 @@ solar_low = np.convolve(solar, np.ones(48)/48, mode='same')
 
 ### Plot timeseries
 
-Here we plot the time series, add labels, title, and a small annotation about where the data came from.  Using the toolbar on the left you can zoom in on the data to see, for instance, the day/night warming and cooling. You can also pan along the time series using the icon with four arrows.  Note that because we have said `sharex=True` when creating the axes, the time window remains connected in both time seroes.
+Here we plot the time series, add labels, title, and a small annotation about where the data came from.  Using the toolbar on the left you can zoom in on the data to see, for instance, the day/night warming and cooling. You can also pan along the time series using the icon with four arrows.  Note that because we have said `sharex=True` when creating the axes, the time window remains connected in both time series.
 
 ```python
 fig, (ax0, ax1) = plt.subplots(2, 1, sharex=True, constrained_layout=True)
@@ -108,7 +108,7 @@ Matplotlib can also plot two-dimensional data as in this example of land surface
 
 ```python
 dat = np.genfromtxt('data/MOD_LSTD_E_2021-08-29_gs_720x360.CSV', delimiter=',')
-dat = np.where(dat<1000, dat, np.NaN)
+dat = np.where(dat<1000, dat, np.nan)
 dat = dat[::-1, :]
 lon = np.arange(-180.0, 180.1, 0.5)
 lat = np.arange(-90.0, 90.1, 0.5)
